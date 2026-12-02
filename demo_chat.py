@@ -8,6 +8,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from ollama import ResponseError
 
 from src.agent import build_agent, format_observations, llm
+from src.cli_device import ask_device
 from src.knowledge_base import normalize
 
 
@@ -128,8 +129,7 @@ def main():
     agent = build_agent()
     config = {"configurable": {"thread_id": "local-demo"}}
     print("Demo diagnostyczne. Pusty Enter w rozmowie kończy program.")
-    brand = input("Marka (opcjonalnie): ").strip()
-    model = input("Model (opcjonalnie): ").strip()
+    brand, model = ask_device()
     turn = {"brand": brand, "model": model}
 
     while True:

@@ -1,6 +1,8 @@
 """Local command-line demonstration: fault retrieval + explicit user review submissions."""
-from src.agent import build_agent, format_observations
 from uuid import uuid4
+
+from src.agent import build_agent, format_observations
+from src.cli_device import ask_device
 from src.review_store import get_public_status, log_search, submit_case
 
 
@@ -14,10 +16,6 @@ def offer_submission(brand: str, model: str, symptoms: str) -> None:
         return
     if len(symptoms) > 1200:
         symptoms = input("Opis rozmowy przekracza limit zgłoszenia. Podsumuj objawy (do 1200 znaków): ").strip()
-    if not brand or not model:
-        print("Dla nowego zgłoszenia potrzebna jest marka i model/seria.")
-        brand = brand or input("Marka: ").strip()
-        model = model or input("Model/seria: ").strip()
     reported_cause = input("Jaka jest Twoja hipoteza lub ustalona przyczyna? (opcjonalnie): ").strip()
     certainty = "unknown"
     if reported_cause:
@@ -73,7 +71,7 @@ def run_case(agent, description, brand, model):
 def main():
     agent = build_agent()
     print("Coffee Diagnostic Agent — lokalna demonstracja, nie zastępuje dokumentacji producenta")
-    print("Aby sprawdzić status zgłoszenia, wpisz: status. Pusty Enter = koniec.")
+    print("W polu objawów wpisz status, aby sprawdzić zgłoszenie, lub naciśnij Enter, aby zakończyć.")
     while True:
         description = input("\nObjawy: ").strip()
         if not description:
@@ -86,8 +84,7 @@ def main():
             else:
                 print("Nie znaleziono zgłoszenia.")
             continue
-        brand = input("Marka (opcjonalnie): ").strip()
-        model = input("Model lub seria (opcjonalnie): ").strip()
+        brand, model = ask_device()
         run_case(agent, description, brand, model)
 
 

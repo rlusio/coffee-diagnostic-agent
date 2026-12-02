@@ -20,12 +20,11 @@ llm = ChatOllama(
     temperature=0.2
 )
 
-class DiagnosticState(TypedDict, total=False): #total false - nie wymagamy wszystkich pol poki co
-    description: str #opis usterki podany przez uzytkownika
-    brand: str 
-    model: str 
-    candidates: list[dict] #lista mozliwych usterek znaleziona w bazie
-    route: str #Pole przewidziane na informację o wybranej ścieżce, obecnie nieużywane
+class DiagnosticState(TypedDict, total=False):
+    description: str
+    brand: str
+    model: str
+    candidates: list[dict]
     answer: str
     message: str
     use_cpu: bool

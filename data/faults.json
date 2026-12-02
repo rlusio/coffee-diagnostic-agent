@@ -161,16 +161,32 @@
       ]
     },
     "symptoms": [
-      "Młynek mieli, a sucha zmielona kawa rozsypuje się w obudowie."
+      "Młynek mieli, ale do zaparzacza dociera mało kawy. Po napoju zostaje niewiele fusów, a kawa może być bardzo słaba.",
+      "Sucha zmielona kawa może rozsypywać się w obudowie."
     ],
     "observation_patterns": [
       {
         "grinder_audible": "tak",
         "loose_grounds": "tak"
+      },
+      {
+        "grinder_audible": "tak",
+        "weak_coffee": "tak",
+        "scant_puck": "tak"
+      },
+      {
+        "grinder_audible": "tak",
+        "grounds_delivered": "śladowo",
+        "scant_puck": "tak"
+      },
+      {
+        "grinder_audible": "tak",
+        "grounds_delivered": "nie",
+        "scant_puck": "tak"
       }
     ],
     "possible_causes": [
-      "pęknięty lub odłączony kanał transportowy",
+      "urwana lub wypięta wsypka młynka",
       "uszkodzony wysyp albo źle osadzone prowadzenie kawy"
     ],
     "diagnostic_questions": [],
